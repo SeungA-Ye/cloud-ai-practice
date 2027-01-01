@@ -17,6 +17,7 @@ AWS 서울 리전(ap-northeast-2)에 시험용 서버 한 대를 만들고, 웹 
 ### 1. 전체 구조: 무엇이 어디에 있나
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
     me["나 (practice-user)"] --> cs["CloudShell<br/>브라우저 속 명령 창<br/>키 파일 보관"]
     cs -->|"SSH 접속, 22번 포트"| sg
@@ -37,6 +38,7 @@ flowchart TB
 ### 2. 진행 순서: 만들고, 확인하고, 지웠다
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
     a["1. 준비<br/>루트에 MFA, 예산 알림, practice-user"] --> b["2. 만들기<br/>키페어, 보안 그룹, 인스턴스"]
     b --> c["3. 접속<br/>SSH"]
@@ -51,6 +53,7 @@ flowchart TB
 ### 3. 계정: 왜 루트로 하지 않았나
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     root["루트 계정<br/>마스터키"] --> all["결제, 해지까지<br/>모든 일 가능"] --> r1["새어 나가면<br/>피해가 가장 큼"]
     iam["practice-user<br/>방 열쇠"] --> some["허락한 일만 가능"] --> r2["새어 나가도<br/>피해 범위가 줄어듦"]
@@ -61,6 +64,7 @@ flowchart LR
 ### 4. API 키: 어디를 지나가고 어떻게 지웠나
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
     k["API 키"] -->|"read -s: 화면에 안 보임"| env["환경변수 AI_API_KEY<br/>서버의 메모리에만 있음"]
     env --> py["call_once.py가 읽어서 사용"]
@@ -74,6 +78,7 @@ flowchart TB
 ### 5. 자원과 요금: 무엇을 지워야 돈이 멈추나
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
     subgraph hand["직접 만든 것"]
         ec2["EC2 인스턴스<br/>켜져 있는 동안 요금"]
