@@ -46,6 +46,8 @@ default
 ls: cannot access '/home/cloudshell-user/practice-key.pem': No such file or directory
 ```
 
+요약: 직접 만든 자원(인스턴스, 키페어, 보안 그룹)과 함께 생긴 디스크(EBS 볼륨)가 남아 있지 않은 것을 조회로 확인했다. 공인 IPv4 주소는 따로 조회하지 않았다. 자동으로 받은 주소라서 인스턴스가 종료되면 함께 반납된다. 고정 주소(탄력적 IP)는 만들지 않았다.
+
 ## CloudTrail 이벤트 2건
 
 ```
